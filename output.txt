@@ -1,0 +1,1173 @@
+============================================================
+EXPRESION 1
+Infix: a(a|b)*b+a?
+
+Tokens leidos: [a, (, a, |, b, ), *, b, +, a, ?]
+Tokens con concatenacion explicita: [a, CONCAT, (, a, |, b, ), *, CONCAT, b, +, CONCAT, a, ?]
+
+Paso 1
+Token: a
+Pila antes: []
+Salida antes: []
+Accion: Se agrega 'a' a la salida.
+Pila despues: []
+Salida despues: [a]
+
+Paso 2
+Token: CONCAT
+Pila antes: []
+Salida antes: [a]
+Accion: Se procesa el operador 'CONCAT' segun su precedencia.
+Pila despues: [CONCAT]
+Salida despues: [a]
+
+Paso 3
+Token: (
+Pila antes: [CONCAT]
+Salida antes: [a]
+Accion: Se inserta '(' en la pila de operadores.
+Pila despues: [CONCAT, (]
+Salida despues: [a]
+
+Paso 4
+Token: a
+Pila antes: [CONCAT, (]
+Salida antes: [a]
+Accion: Se agrega 'a' a la salida.
+Pila despues: [CONCAT, (]
+Salida despues: [a, a]
+
+Paso 5
+Token: |
+Pila antes: [CONCAT, (]
+Salida antes: [a, a]
+Accion: Se procesa el operador '|' segun su precedencia.
+Pila despues: [CONCAT, (, |]
+Salida despues: [a, a]
+
+Paso 6
+Token: b
+Pila antes: [CONCAT, (, |]
+Salida antes: [a, a]
+Accion: Se agrega 'b' a la salida.
+Pila despues: [CONCAT, (, |]
+Salida despues: [a, a, b]
+
+Paso 7
+Token: )
+Pila antes: [CONCAT, (, |]
+Salida antes: [a, a, b]
+Accion: Se desapilan operadores hasta encontrar '('.
+Pila despues: [CONCAT]
+Salida despues: [a, a, b, |]
+
+Paso 8
+Token: *
+Pila antes: [CONCAT]
+Salida antes: [a, a, b, |]
+Accion: Se agrega el operador postfix '*' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [a, a, b, |, *]
+
+Paso 9
+Token: CONCAT
+Pila antes: [CONCAT]
+Salida antes: [a, a, b, |, *]
+Accion: Se procesa el operador 'CONCAT' segun su precedencia.
+Pila despues: [CONCAT]
+Salida despues: [a, a, b, |, *, CONCAT]
+
+Paso 10
+Token: b
+Pila antes: [CONCAT]
+Salida antes: [a, a, b, |, *, CONCAT]
+Accion: Se agrega 'b' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [a, a, b, |, *, CONCAT, b]
+
+Paso 11
+Token: +
+Pila antes: [CONCAT]
+Salida antes: [a, a, b, |, *, CONCAT, b]
+Accion: Se agrega el operador postfix '+' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [a, a, b, |, *, CONCAT, b, +]
+
+Paso 12
+Token: CONCAT
+Pila antes: [CONCAT]
+Salida antes: [a, a, b, |, *, CONCAT, b, +]
+Accion: Se procesa el operador 'CONCAT' segun su precedencia.
+Pila despues: [CONCAT]
+Salida despues: [a, a, b, |, *, CONCAT, b, +, CONCAT]
+
+Paso 13
+Token: a
+Pila antes: [CONCAT]
+Salida antes: [a, a, b, |, *, CONCAT, b, +, CONCAT]
+Accion: Se agrega 'a' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [a, a, b, |, *, CONCAT, b, +, CONCAT, a]
+
+Paso 14
+Token: ?
+Pila antes: [CONCAT]
+Salida antes: [a, a, b, |, *, CONCAT, b, +, CONCAT, a]
+Accion: Se agrega el operador postfix '?' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [a, a, b, |, *, CONCAT, b, +, CONCAT, a, ?]
+
+Paso 15
+Token: CONCAT
+Pila antes: [CONCAT]
+Salida antes: [a, a, b, |, *, CONCAT, b, +, CONCAT, a, ?]
+Accion: Se desapila 'CONCAT' al finalizar la expresion.
+Pila despues: []
+Salida despues: [a, a, b, |, *, CONCAT, b, +, CONCAT, a, ?, CONCAT]
+
+Postfix: a a b | * CONCAT b + CONCAT a ? CONCAT
+RESULTADO: CONVERSION COMPLETADA
+============================================================
+
+============================================================
+EXPRESION 2
+Infix: (a|b)*
+
+Tokens leidos: [(, a, |, b, ), *]
+Tokens con concatenacion explicita: [(, a, |, b, ), *]
+
+Paso 1
+Token: (
+Pila antes: []
+Salida antes: []
+Accion: Se inserta '(' en la pila de operadores.
+Pila despues: [(]
+Salida despues: []
+
+Paso 2
+Token: a
+Pila antes: [(]
+Salida antes: []
+Accion: Se agrega 'a' a la salida.
+Pila despues: [(]
+Salida despues: [a]
+
+Paso 3
+Token: |
+Pila antes: [(]
+Salida antes: [a]
+Accion: Se procesa el operador '|' segun su precedencia.
+Pila despues: [(, |]
+Salida despues: [a]
+
+Paso 4
+Token: b
+Pila antes: [(, |]
+Salida antes: [a]
+Accion: Se agrega 'b' a la salida.
+Pila despues: [(, |]
+Salida despues: [a, b]
+
+Paso 5
+Token: )
+Pila antes: [(, |]
+Salida antes: [a, b]
+Accion: Se desapilan operadores hasta encontrar '('.
+Pila despues: []
+Salida despues: [a, b, |]
+
+Paso 6
+Token: *
+Pila antes: []
+Salida antes: [a, b, |]
+Accion: Se agrega el operador postfix '*' a la salida.
+Pila despues: []
+Salida despues: [a, b, |, *]
+
+Postfix: a b | *
+RESULTADO: CONVERSION COMPLETADA
+============================================================
+
+============================================================
+EXPRESION 3
+Infix: ([a-z]+)
+
+Tokens leidos: [(, [a-z], +, )]
+Tokens con concatenacion explicita: [(, [a-z], +, )]
+
+Paso 1
+Token: (
+Pila antes: []
+Salida antes: []
+Accion: Se inserta '(' en la pila de operadores.
+Pila despues: [(]
+Salida despues: []
+
+Paso 2
+Token: [a-z]
+Pila antes: [(]
+Salida antes: []
+Accion: Se agrega '[a-z]' a la salida.
+Pila despues: [(]
+Salida despues: [[a-z]]
+
+Paso 3
+Token: +
+Pila antes: [(]
+Salida antes: [[a-z]]
+Accion: Se agrega el operador postfix '+' a la salida.
+Pila despues: [(]
+Salida despues: [[a-z], +]
+
+Paso 4
+Token: )
+Pila antes: [(]
+Salida antes: [[a-z], +]
+Accion: Se desapilan operadores hasta encontrar '('.
+Pila despues: []
+Salida despues: [[a-z], +]
+
+Postfix: [a-z] +
+RESULTADO: CONVERSION COMPLETADA
+============================================================
+
+============================================================
+EXPRESION 4
+Infix: {[()]}
+
+RESULTADO: ERROR
+ERROR: El operador '{[()]}' no tiene operando previo.
+============================================================
+
+============================================================
+EXPRESION 5
+Infix: ((a))
+
+Tokens leidos: [(, (, a, ), )]
+Tokens con concatenacion explicita: [(, (, a, ), )]
+
+Paso 1
+Token: (
+Pila antes: []
+Salida antes: []
+Accion: Se inserta '(' en la pila de operadores.
+Pila despues: [(]
+Salida despues: []
+
+Paso 2
+Token: (
+Pila antes: [(]
+Salida antes: []
+Accion: Se inserta '(' en la pila de operadores.
+Pila despues: [(, (]
+Salida despues: []
+
+Paso 3
+Token: a
+Pila antes: [(, (]
+Salida antes: []
+Accion: Se agrega 'a' a la salida.
+Pila despues: [(, (]
+Salida despues: [a]
+
+Paso 4
+Token: )
+Pila antes: [(, (]
+Salida antes: [a]
+Accion: Se desapilan operadores hasta encontrar '('.
+Pila despues: [(]
+Salida despues: [a]
+
+Paso 5
+Token: )
+Pila antes: [(]
+Salida antes: [a]
+Accion: Se desapilan operadores hasta encontrar '('.
+Pila despues: []
+Salida despues: [a]
+
+Postfix: a
+RESULTADO: CONVERSION COMPLETADA
+============================================================
+
+============================================================
+EXPRESION 6
+Infix: a|b
+
+Tokens leidos: [a, |, b]
+Tokens con concatenacion explicita: [a, |, b]
+
+Paso 1
+Token: a
+Pila antes: []
+Salida antes: []
+Accion: Se agrega 'a' a la salida.
+Pila despues: []
+Salida despues: [a]
+
+Paso 2
+Token: |
+Pila antes: []
+Salida antes: [a]
+Accion: Se procesa el operador '|' segun su precedencia.
+Pila despues: [|]
+Salida despues: [a]
+
+Paso 3
+Token: b
+Pila antes: [|]
+Salida antes: [a]
+Accion: Se agrega 'b' a la salida.
+Pila despues: [|]
+Salida despues: [a, b]
+
+Paso 4
+Token: |
+Pila antes: [|]
+Salida antes: [a, b]
+Accion: Se desapila '|' al finalizar la expresion.
+Pila despues: []
+Salida despues: [a, b, |]
+
+Postfix: a b |
+RESULTADO: CONVERSION COMPLETADA
+============================================================
+
+============================================================
+EXPRESION 7
+Infix: ab
+
+Tokens leidos: [a, b]
+Tokens con concatenacion explicita: [a, CONCAT, b]
+
+Paso 1
+Token: a
+Pila antes: []
+Salida antes: []
+Accion: Se agrega 'a' a la salida.
+Pila despues: []
+Salida despues: [a]
+
+Paso 2
+Token: CONCAT
+Pila antes: []
+Salida antes: [a]
+Accion: Se procesa el operador 'CONCAT' segun su precedencia.
+Pila despues: [CONCAT]
+Salida despues: [a]
+
+Paso 3
+Token: b
+Pila antes: [CONCAT]
+Salida antes: [a]
+Accion: Se agrega 'b' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [a, b]
+
+Paso 4
+Token: CONCAT
+Pila antes: [CONCAT]
+Salida antes: [a, b]
+Accion: Se desapila 'CONCAT' al finalizar la expresion.
+Pila despues: []
+Salida despues: [a, b, CONCAT]
+
+Postfix: a b CONCAT
+RESULTADO: CONVERSION COMPLETADA
+============================================================
+
+============================================================
+EXPRESION 8
+Infix: a(b|c)d
+
+Tokens leidos: [a, (, b, |, c, ), d]
+Tokens con concatenacion explicita: [a, CONCAT, (, b, |, c, ), CONCAT, d]
+
+Paso 1
+Token: a
+Pila antes: []
+Salida antes: []
+Accion: Se agrega 'a' a la salida.
+Pila despues: []
+Salida despues: [a]
+
+Paso 2
+Token: CONCAT
+Pila antes: []
+Salida antes: [a]
+Accion: Se procesa el operador 'CONCAT' segun su precedencia.
+Pila despues: [CONCAT]
+Salida despues: [a]
+
+Paso 3
+Token: (
+Pila antes: [CONCAT]
+Salida antes: [a]
+Accion: Se inserta '(' en la pila de operadores.
+Pila despues: [CONCAT, (]
+Salida despues: [a]
+
+Paso 4
+Token: b
+Pila antes: [CONCAT, (]
+Salida antes: [a]
+Accion: Se agrega 'b' a la salida.
+Pila despues: [CONCAT, (]
+Salida despues: [a, b]
+
+Paso 5
+Token: |
+Pila antes: [CONCAT, (]
+Salida antes: [a, b]
+Accion: Se procesa el operador '|' segun su precedencia.
+Pila despues: [CONCAT, (, |]
+Salida despues: [a, b]
+
+Paso 6
+Token: c
+Pila antes: [CONCAT, (, |]
+Salida antes: [a, b]
+Accion: Se agrega 'c' a la salida.
+Pila despues: [CONCAT, (, |]
+Salida despues: [a, b, c]
+
+Paso 7
+Token: )
+Pila antes: [CONCAT, (, |]
+Salida antes: [a, b, c]
+Accion: Se desapilan operadores hasta encontrar '('.
+Pila despues: [CONCAT]
+Salida despues: [a, b, c, |]
+
+Paso 8
+Token: CONCAT
+Pila antes: [CONCAT]
+Salida antes: [a, b, c, |]
+Accion: Se procesa el operador 'CONCAT' segun su precedencia.
+Pila despues: [CONCAT]
+Salida despues: [a, b, c, |, CONCAT]
+
+Paso 9
+Token: d
+Pila antes: [CONCAT]
+Salida antes: [a, b, c, |, CONCAT]
+Accion: Se agrega 'd' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [a, b, c, |, CONCAT, d]
+
+Paso 10
+Token: CONCAT
+Pila antes: [CONCAT]
+Salida antes: [a, b, c, |, CONCAT, d]
+Accion: Se desapila 'CONCAT' al finalizar la expresion.
+Pila despues: []
+Salida despues: [a, b, c, |, CONCAT, d, CONCAT]
+
+Postfix: a b c | CONCAT d CONCAT
+RESULTADO: CONVERSION COMPLETADA
+============================================================
+
+============================================================
+EXPRESION 9
+Infix: (a*b*c*d*(a|e|i|o|u))e*f*g*h
+
+Tokens leidos: [(, a, *, b, *, c, *, d, *, (, a, |, e, |, i, |, o, |, u, ), ), e, *, f, *, g, *, h]
+Tokens con concatenacion explicita: [(, a, *, CONCAT, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, (, a, |, e, |, i, |, o, |, u, ), ), CONCAT, e, *, CONCAT, f, *, CONCAT, g, *, CONCAT, h]
+
+Paso 1
+Token: (
+Pila antes: []
+Salida antes: []
+Accion: Se inserta '(' en la pila de operadores.
+Pila despues: [(]
+Salida despues: []
+
+Paso 2
+Token: a
+Pila antes: [(]
+Salida antes: []
+Accion: Se agrega 'a' a la salida.
+Pila despues: [(]
+Salida despues: [a]
+
+Paso 3
+Token: *
+Pila antes: [(]
+Salida antes: [a]
+Accion: Se agrega el operador postfix '*' a la salida.
+Pila despues: [(]
+Salida despues: [a, *]
+
+Paso 4
+Token: CONCAT
+Pila antes: [(]
+Salida antes: [a, *]
+Accion: Se procesa el operador 'CONCAT' segun su precedencia.
+Pila despues: [(, CONCAT]
+Salida despues: [a, *]
+
+Paso 5
+Token: b
+Pila antes: [(, CONCAT]
+Salida antes: [a, *]
+Accion: Se agrega 'b' a la salida.
+Pila despues: [(, CONCAT]
+Salida despues: [a, *, b]
+
+Paso 6
+Token: *
+Pila antes: [(, CONCAT]
+Salida antes: [a, *, b]
+Accion: Se agrega el operador postfix '*' a la salida.
+Pila despues: [(, CONCAT]
+Salida despues: [a, *, b, *]
+
+Paso 7
+Token: CONCAT
+Pila antes: [(, CONCAT]
+Salida antes: [a, *, b, *]
+Accion: Se procesa el operador 'CONCAT' segun su precedencia.
+Pila despues: [(, CONCAT]
+Salida despues: [a, *, b, *, CONCAT]
+
+Paso 8
+Token: c
+Pila antes: [(, CONCAT]
+Salida antes: [a, *, b, *, CONCAT]
+Accion: Se agrega 'c' a la salida.
+Pila despues: [(, CONCAT]
+Salida despues: [a, *, b, *, CONCAT, c]
+
+Paso 9
+Token: *
+Pila antes: [(, CONCAT]
+Salida antes: [a, *, b, *, CONCAT, c]
+Accion: Se agrega el operador postfix '*' a la salida.
+Pila despues: [(, CONCAT]
+Salida despues: [a, *, b, *, CONCAT, c, *]
+
+Paso 10
+Token: CONCAT
+Pila antes: [(, CONCAT]
+Salida antes: [a, *, b, *, CONCAT, c, *]
+Accion: Se procesa el operador 'CONCAT' segun su precedencia.
+Pila despues: [(, CONCAT]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT]
+
+Paso 11
+Token: d
+Pila antes: [(, CONCAT]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT]
+Accion: Se agrega 'd' a la salida.
+Pila despues: [(, CONCAT]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d]
+
+Paso 12
+Token: *
+Pila antes: [(, CONCAT]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d]
+Accion: Se agrega el operador postfix '*' a la salida.
+Pila despues: [(, CONCAT]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *]
+
+Paso 13
+Token: CONCAT
+Pila antes: [(, CONCAT]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *]
+Accion: Se procesa el operador 'CONCAT' segun su precedencia.
+Pila despues: [(, CONCAT]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT]
+
+Paso 14
+Token: (
+Pila antes: [(, CONCAT]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT]
+Accion: Se inserta '(' en la pila de operadores.
+Pila despues: [(, CONCAT, (]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT]
+
+Paso 15
+Token: a
+Pila antes: [(, CONCAT, (]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT]
+Accion: Se agrega 'a' a la salida.
+Pila despues: [(, CONCAT, (]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a]
+
+Paso 16
+Token: |
+Pila antes: [(, CONCAT, (]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a]
+Accion: Se procesa el operador '|' segun su precedencia.
+Pila despues: [(, CONCAT, (, |]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a]
+
+Paso 17
+Token: e
+Pila antes: [(, CONCAT, (, |]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a]
+Accion: Se agrega 'e' a la salida.
+Pila despues: [(, CONCAT, (, |]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e]
+
+Paso 18
+Token: |
+Pila antes: [(, CONCAT, (, |]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e]
+Accion: Se procesa el operador '|' segun su precedencia.
+Pila despues: [(, CONCAT, (, |]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |]
+
+Paso 19
+Token: i
+Pila antes: [(, CONCAT, (, |]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |]
+Accion: Se agrega 'i' a la salida.
+Pila despues: [(, CONCAT, (, |]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i]
+
+Paso 20
+Token: |
+Pila antes: [(, CONCAT, (, |]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i]
+Accion: Se procesa el operador '|' segun su precedencia.
+Pila despues: [(, CONCAT, (, |]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |]
+
+Paso 21
+Token: o
+Pila antes: [(, CONCAT, (, |]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |]
+Accion: Se agrega 'o' a la salida.
+Pila despues: [(, CONCAT, (, |]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o]
+
+Paso 22
+Token: |
+Pila antes: [(, CONCAT, (, |]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o]
+Accion: Se procesa el operador '|' segun su precedencia.
+Pila despues: [(, CONCAT, (, |]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |]
+
+Paso 23
+Token: u
+Pila antes: [(, CONCAT, (, |]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |]
+Accion: Se agrega 'u' a la salida.
+Pila despues: [(, CONCAT, (, |]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u]
+
+Paso 24
+Token: )
+Pila antes: [(, CONCAT, (, |]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u]
+Accion: Se desapilan operadores hasta encontrar '('.
+Pila despues: [(, CONCAT]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |]
+
+Paso 25
+Token: )
+Pila antes: [(, CONCAT]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |]
+Accion: Se desapilan operadores hasta encontrar '('.
+Pila despues: []
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT]
+
+Paso 26
+Token: CONCAT
+Pila antes: []
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT]
+Accion: Se procesa el operador 'CONCAT' segun su precedencia.
+Pila despues: [CONCAT]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT]
+
+Paso 27
+Token: e
+Pila antes: [CONCAT]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT]
+Accion: Se agrega 'e' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT, e]
+
+Paso 28
+Token: *
+Pila antes: [CONCAT]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT, e]
+Accion: Se agrega el operador postfix '*' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT, e, *]
+
+Paso 29
+Token: CONCAT
+Pila antes: [CONCAT]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT, e, *]
+Accion: Se procesa el operador 'CONCAT' segun su precedencia.
+Pila despues: [CONCAT]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT, e, *, CONCAT]
+
+Paso 30
+Token: f
+Pila antes: [CONCAT]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT, e, *, CONCAT]
+Accion: Se agrega 'f' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT, e, *, CONCAT, f]
+
+Paso 31
+Token: *
+Pila antes: [CONCAT]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT, e, *, CONCAT, f]
+Accion: Se agrega el operador postfix '*' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT, e, *, CONCAT, f, *]
+
+Paso 32
+Token: CONCAT
+Pila antes: [CONCAT]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT, e, *, CONCAT, f, *]
+Accion: Se procesa el operador 'CONCAT' segun su precedencia.
+Pila despues: [CONCAT]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT, e, *, CONCAT, f, *, CONCAT]
+
+Paso 33
+Token: g
+Pila antes: [CONCAT]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT, e, *, CONCAT, f, *, CONCAT]
+Accion: Se agrega 'g' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT, e, *, CONCAT, f, *, CONCAT, g]
+
+Paso 34
+Token: *
+Pila antes: [CONCAT]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT, e, *, CONCAT, f, *, CONCAT, g]
+Accion: Se agrega el operador postfix '*' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT, e, *, CONCAT, f, *, CONCAT, g, *]
+
+Paso 35
+Token: CONCAT
+Pila antes: [CONCAT]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT, e, *, CONCAT, f, *, CONCAT, g, *]
+Accion: Se procesa el operador 'CONCAT' segun su precedencia.
+Pila despues: [CONCAT]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT, e, *, CONCAT, f, *, CONCAT, g, *, CONCAT]
+
+Paso 36
+Token: h
+Pila antes: [CONCAT]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT, e, *, CONCAT, f, *, CONCAT, g, *, CONCAT]
+Accion: Se agrega 'h' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT, e, *, CONCAT, f, *, CONCAT, g, *, CONCAT, h]
+
+Paso 37
+Token: CONCAT
+Pila antes: [CONCAT]
+Salida antes: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT, e, *, CONCAT, f, *, CONCAT, g, *, CONCAT, h]
+Accion: Se desapila 'CONCAT' al finalizar la expresion.
+Pila despues: []
+Salida despues: [a, *, b, *, CONCAT, c, *, CONCAT, d, *, CONCAT, a, e, |, i, |, o, |, u, |, CONCAT, e, *, CONCAT, f, *, CONCAT, g, *, CONCAT, h, CONCAT]
+
+Postfix: a * b * CONCAT c * CONCAT d * CONCAT a e | i | o | u | CONCAT e * CONCAT f * CONCAT g * CONCAT h CONCAT
+RESULTADO: CONVERSION COMPLETADA
+============================================================
+
+============================================================
+EXPRESION 10
+Infix: [aZ].com{5,30}
+
+Tokens leidos: [[aZ], ., c, o, m, {5,30}]
+Tokens con concatenacion explicita: [[aZ], CONCAT, ., CONCAT, c, CONCAT, o, CONCAT, m, {5,30}]
+
+Paso 1
+Token: [aZ]
+Pila antes: []
+Salida antes: []
+Accion: Se agrega '[aZ]' a la salida.
+Pila despues: []
+Salida despues: [[aZ]]
+
+Paso 2
+Token: CONCAT
+Pila antes: []
+Salida antes: [[aZ]]
+Accion: Se procesa el operador 'CONCAT' segun su precedencia.
+Pila despues: [CONCAT]
+Salida despues: [[aZ]]
+
+Paso 3
+Token: .
+Pila antes: [CONCAT]
+Salida antes: [[aZ]]
+Accion: Se agrega '.' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [[aZ], .]
+
+Paso 4
+Token: CONCAT
+Pila antes: [CONCAT]
+Salida antes: [[aZ], .]
+Accion: Se procesa el operador 'CONCAT' segun su precedencia.
+Pila despues: [CONCAT]
+Salida despues: [[aZ], ., CONCAT]
+
+Paso 5
+Token: c
+Pila antes: [CONCAT]
+Salida antes: [[aZ], ., CONCAT]
+Accion: Se agrega 'c' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [[aZ], ., CONCAT, c]
+
+Paso 6
+Token: CONCAT
+Pila antes: [CONCAT]
+Salida antes: [[aZ], ., CONCAT, c]
+Accion: Se procesa el operador 'CONCAT' segun su precedencia.
+Pila despues: [CONCAT]
+Salida despues: [[aZ], ., CONCAT, c, CONCAT]
+
+Paso 7
+Token: o
+Pila antes: [CONCAT]
+Salida antes: [[aZ], ., CONCAT, c, CONCAT]
+Accion: Se agrega 'o' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [[aZ], ., CONCAT, c, CONCAT, o]
+
+Paso 8
+Token: CONCAT
+Pila antes: [CONCAT]
+Salida antes: [[aZ], ., CONCAT, c, CONCAT, o]
+Accion: Se procesa el operador 'CONCAT' segun su precedencia.
+Pila despues: [CONCAT]
+Salida despues: [[aZ], ., CONCAT, c, CONCAT, o, CONCAT]
+
+Paso 9
+Token: m
+Pila antes: [CONCAT]
+Salida antes: [[aZ], ., CONCAT, c, CONCAT, o, CONCAT]
+Accion: Se agrega 'm' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [[aZ], ., CONCAT, c, CONCAT, o, CONCAT, m]
+
+Paso 10
+Token: {5,30}
+Pila antes: [CONCAT]
+Salida antes: [[aZ], ., CONCAT, c, CONCAT, o, CONCAT, m]
+Accion: Se agrega el operador postfix '{5,30}' a la salida.
+Pila despues: [CONCAT]
+Salida despues: [[aZ], ., CONCAT, c, CONCAT, o, CONCAT, m, {5,30}]
+
+Paso 11
+Token: CONCAT
+Pila antes: [CONCAT]
+Salida antes: [[aZ], ., CONCAT, c, CONCAT, o, CONCAT, m, {5,30}]
+Accion: Se desapila 'CONCAT' al finalizar la expresion.
+Pila despues: []
+Salida despues: [[aZ], ., CONCAT, c, CONCAT, o, CONCAT, m, {5,30}, CONCAT]
+
+Postfix: [aZ] . CONCAT c CONCAT o CONCAT m {5,30} CONCAT
+RESULTADO: CONVERSION COMPLETADA
+============================================================
+
+============================================================
+EXPRESION 11
+Infix: ([[az][AZ]](((((.|;)|;)|.)|.)|.){10,20})*+
+
+Tokens leidos: [(, [[az], [AZ], ], (, (, (, (, (, ., |, ;, ), |, ;, ), |, ., ), |, ., ), |, ., ), {10,20}, ), *, +]
+Tokens con concatenacion explicita: [(, [[az], CONCAT, [AZ], CONCAT, ], CONCAT, (, (, (, (, (, ., |, ;, ), |, ;, ), |, ., ), |, ., ), |, ., ), {10,20}, ), *, +]
+
+Paso 1
+Token: (
+Pila antes: []
+Salida antes: []
+Accion: Se inserta '(' en la pila de operadores.
+Pila despues: [(]
+Salida despues: []
+
+Paso 2
+Token: [[az]
+Pila antes: [(]
+Salida antes: []
+Accion: Se agrega '[[az]' a la salida.
+Pila despues: [(]
+Salida despues: [[[az]]
+
+Paso 3
+Token: CONCAT
+Pila antes: [(]
+Salida antes: [[[az]]
+Accion: Se procesa el operador 'CONCAT' segun su precedencia.
+Pila despues: [(, CONCAT]
+Salida despues: [[[az]]
+
+Paso 4
+Token: [AZ]
+Pila antes: [(, CONCAT]
+Salida antes: [[[az]]
+Accion: Se agrega '[AZ]' a la salida.
+Pila despues: [(, CONCAT]
+Salida despues: [[[az], [AZ]]
+
+Paso 5
+Token: CONCAT
+Pila antes: [(, CONCAT]
+Salida antes: [[[az], [AZ]]
+Accion: Se procesa el operador 'CONCAT' segun su precedencia.
+Pila despues: [(, CONCAT]
+Salida despues: [[[az], [AZ], CONCAT]
+
+Paso 6
+Token: ]
+Pila antes: [(, CONCAT]
+Salida antes: [[[az], [AZ], CONCAT]
+Accion: Se agrega ']' a la salida.
+Pila despues: [(, CONCAT]
+Salida despues: [[[az], [AZ], CONCAT, ]]
+
+Paso 7
+Token: CONCAT
+Pila antes: [(, CONCAT]
+Salida antes: [[[az], [AZ], CONCAT, ]]
+Accion: Se procesa el operador 'CONCAT' segun su precedencia.
+Pila despues: [(, CONCAT]
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT]
+
+Paso 8
+Token: (
+Pila antes: [(, CONCAT]
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT]
+Accion: Se inserta '(' en la pila de operadores.
+Pila despues: [(, CONCAT, (]
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT]
+
+Paso 9
+Token: (
+Pila antes: [(, CONCAT, (]
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT]
+Accion: Se inserta '(' en la pila de operadores.
+Pila despues: [(, CONCAT, (, (]
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT]
+
+Paso 10
+Token: (
+Pila antes: [(, CONCAT, (, (]
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT]
+Accion: Se inserta '(' en la pila de operadores.
+Pila despues: [(, CONCAT, (, (, (]
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT]
+
+Paso 11
+Token: (
+Pila antes: [(, CONCAT, (, (, (]
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT]
+Accion: Se inserta '(' en la pila de operadores.
+Pila despues: [(, CONCAT, (, (, (, (]
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT]
+
+Paso 12
+Token: (
+Pila antes: [(, CONCAT, (, (, (, (]
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT]
+Accion: Se inserta '(' en la pila de operadores.
+Pila despues: [(, CONCAT, (, (, (, (, (]
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT]
+
+Paso 13
+Token: .
+Pila antes: [(, CONCAT, (, (, (, (, (]
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT]
+Accion: Se agrega '.' a la salida.
+Pila despues: [(, CONCAT, (, (, (, (, (]
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT, .]
+
+Paso 14
+Token: |
+Pila antes: [(, CONCAT, (, (, (, (, (]
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT, .]
+Accion: Se procesa el operador '|' segun su precedencia.
+Pila despues: [(, CONCAT, (, (, (, (, (, |]
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT, .]
+
+Paso 15
+Token: ;
+Pila antes: [(, CONCAT, (, (, (, (, (, |]
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT, .]
+Accion: Se agrega ';' a la salida.
+Pila despues: [(, CONCAT, (, (, (, (, (, |]
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT, ., ;]
+
+Paso 16
+Token: )
+Pila antes: [(, CONCAT, (, (, (, (, (, |]
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT, ., ;]
+Accion: Se desapilan operadores hasta encontrar '('.
+Pila despues: [(, CONCAT, (, (, (, (]
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |]
+
+Paso 17
+Token: |
+Pila antes: [(, CONCAT, (, (, (, (]
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |]
+Accion: Se procesa el operador '|' segun su precedencia.
+Pila despues: [(, CONCAT, (, (, (, (, |]
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |]
+
+Paso 18
+Token: ;
+Pila antes: [(, CONCAT, (, (, (, (, |]
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |]
+Accion: Se agrega ';' a la salida.
+Pila despues: [(, CONCAT, (, (, (, (, |]
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;]
+
+Paso 19
+Token: )
+Pila antes: [(, CONCAT, (, (, (, (, |]
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;]
+Accion: Se desapilan operadores hasta encontrar '('.
+Pila despues: [(, CONCAT, (, (, (]
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |]
+
+Paso 20
+Token: |
+Pila antes: [(, CONCAT, (, (, (]
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |]
+Accion: Se procesa el operador '|' segun su precedencia.
+Pila despues: [(, CONCAT, (, (, (, |]
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |]
+
+Paso 21
+Token: .
+Pila antes: [(, CONCAT, (, (, (, |]
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |]
+Accion: Se agrega '.' a la salida.
+Pila despues: [(, CONCAT, (, (, (, |]
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |, .]
+
+Paso 22
+Token: )
+Pila antes: [(, CONCAT, (, (, (, |]
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |, .]
+Accion: Se desapilan operadores hasta encontrar '('.
+Pila despues: [(, CONCAT, (, (]
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |, ., |]
+
+Paso 23
+Token: |
+Pila antes: [(, CONCAT, (, (]
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |, ., |]
+Accion: Se procesa el operador '|' segun su precedencia.
+Pila despues: [(, CONCAT, (, (, |]
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |, ., |]
+
+Paso 24
+Token: .
+Pila antes: [(, CONCAT, (, (, |]
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |, ., |]
+Accion: Se agrega '.' a la salida.
+Pila despues: [(, CONCAT, (, (, |]
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |, ., |, .]
+
+Paso 25
+Token: )
+Pila antes: [(, CONCAT, (, (, |]
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |, ., |, .]
+Accion: Se desapilan operadores hasta encontrar '('.
+Pila despues: [(, CONCAT, (]
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |, ., |, ., |]
+
+Paso 26
+Token: |
+Pila antes: [(, CONCAT, (]
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |, ., |, ., |]
+Accion: Se procesa el operador '|' segun su precedencia.
+Pila despues: [(, CONCAT, (, |]
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |, ., |, ., |]
+
+Paso 27
+Token: .
+Pila antes: [(, CONCAT, (, |]
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |, ., |, ., |]
+Accion: Se agrega '.' a la salida.
+Pila despues: [(, CONCAT, (, |]
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |, ., |, ., |, .]
+
+Paso 28
+Token: )
+Pila antes: [(, CONCAT, (, |]
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |, ., |, ., |, .]
+Accion: Se desapilan operadores hasta encontrar '('.
+Pila despues: [(, CONCAT]
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |, ., |, ., |, ., |]
+
+Paso 29
+Token: {10,20}
+Pila antes: [(, CONCAT]
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |, ., |, ., |, ., |]
+Accion: Se agrega el operador postfix '{10,20}' a la salida.
+Pila despues: [(, CONCAT]
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |, ., |, ., |, ., |, {10,20}]
+
+Paso 30
+Token: )
+Pila antes: [(, CONCAT]
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |, ., |, ., |, ., |, {10,20}]
+Accion: Se desapilan operadores hasta encontrar '('.
+Pila despues: []
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |, ., |, ., |, ., |, {10,20}, CONCAT]
+
+Paso 31
+Token: *
+Pila antes: []
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |, ., |, ., |, ., |, {10,20}, CONCAT]
+Accion: Se agrega el operador postfix '*' a la salida.
+Pila despues: []
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |, ., |, ., |, ., |, {10,20}, CONCAT, *]
+
+Paso 32
+Token: +
+Pila antes: []
+Salida antes: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |, ., |, ., |, ., |, {10,20}, CONCAT, *]
+Accion: Se agrega el operador postfix '+' a la salida.
+Pila despues: []
+Salida despues: [[[az], [AZ], CONCAT, ], CONCAT, ., ;, |, ;, |, ., |, ., |, ., |, {10,20}, CONCAT, *, +]
+
+Postfix: [[az] [AZ] CONCAT ] CONCAT . ; | ; | . | . | . | {10,20} CONCAT * +
+RESULTADO: CONVERSION COMPLETADA
+============================================================
+
+============================================================
+EXPRESION 12
+Infix: ([)]
+
+RESULTADO: ERROR
+ERROR: Parentesis de apertura sin cierre.
+============================================================
+
+============================================================
+EXPRESION 13
+Infix: (a|b
+
+RESULTADO: ERROR
+ERROR: Parentesis de apertura sin cierre.
+============================================================
+
+============================================================
+EXPRESION 14
+Infix: a|b)
+
+RESULTADO: ERROR
+ERROR: Parentesis de cierre sin apertura.
+============================================================
+
+============================================================
+EXPRESION 15
+Infix: [a-z
+
+RESULTADO: ERROR
+ERROR: Clase de caracteres sin cierre ']'.
+============================================================
