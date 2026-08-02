@@ -71,13 +71,13 @@ En esta seccion se debe agregar el enlace al video no listado de YouTube donde s
 
 Enlace del video:
 
-Pendiente de agregar.
+https://youtu.be/HZya343Ws3E
 
 ## Estado de las branches
 
 ```text
 main        -> informacion general del laboratorio
-problema-1  -> pendiente de desarrollar
+problema-1  -> solucion de conversion de expresiones regulares a AFD
 problema-2  -> solucion del validador con pila
 problema-3  -> solucion Shunting Yard infix a postfix
 ```
